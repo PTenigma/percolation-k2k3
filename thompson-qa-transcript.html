@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MICCAI 2026 BrainWorks Keynote ��� Paul Thompson
+Q&amp;A</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">body{max-width:46rem;margin:3rem auto;padding:0 1.25rem;font:17px/1.65 Georgia,"Times New Roman",serif;color:#1d1d1f;background:#fff}
+h1{font:700 1.9rem/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;margin-bottom:.5rem}
+h2{font:600 1.2rem/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin-top:2.5rem;padding-top:1rem;border-top:1px solid #e3e3e6}
+hr{display:none} strong{font-weight:700} em{color:#555}
+@media (prefers-color-scheme:dark){body{background:#121214;color:#e8e8ea}h2{border-color:#333}em{color:#aaa}}
+</style>
+</head>
+<body>
+<h1 id="miccai-2026-brainworks-keynote-paul-thompson-qa">MICCAI 2026
+BrainWorks Keynote – Paul Thompson Q&amp;A</h1>
+<h2 id="q1-why-has-alzheimers-classification-advanced-so-fast-0000">Q1 –
+Why has Alzheimer&#39;s classification advanced so fast? [00:00]</h2>
+<p><strong>Audience:</strong> <strong>Your results for Alzheimer&#39;s have
+been very good</strong>, and the binary classification problem there is
+close to solved. That&#39;s mainly because of the ADNI and OASIS datasets,
+which are open and labeled, so the whole community can work on them. If
+other open datasets were available, I think we could get to 0.9
+[accuracy/AUC] very quickly for other problems too. Is ENIGMA planning
+to provide open datasets?</p>
+<p><strong>Thompson:</strong> Yes, I think that&#39;s a great point. You can
+ask it as a question: why is it that Alzheimer&#39;s has been so rapidly
+solved? The <strong>openness of the data</strong> helps. The fact that
+the <strong>effect size is very large</strong> helps; in Alzheimer&#39;s,
+you should see visible differences. But as you mention, <strong>the
+number of people who have approached that problem is probably in the
+tens of thousands</strong>, so obviously the field can iterate and get
+fantastic results very quickly.</p>
+<p>For other diseases, is there a lot of open data? You know this as
+well: there are some good open brain tumor datasets, and some for
+stroke. Not many in psychiatry. In psychiatry there&#39;s ABIDE for autism,
+SchizConnect, but there aren&#39;t vast open datasets. I don&#39;t really know
+why that is. Some of it is the history of funding. A lot of the
+Alzheimer&#39;s and dementia projects, NIA gave them a lot of money, and
+they make the data rapidly available.</p>
+<p>You can analyze all this data through ENIGMA because it&#39;s
+distributed, and the same thing arises with federated learning, which
+many of you are very familiar with. Usually there&#39;s a data use agreement
+under which people can work on the data. But if it&#39;s an AI project, you
+can send an algorithm. Many of you are the experts on this; there&#39;s a
+session this afternoon on federated machine learning. You can run an
+algorithm on the data either through a true federation, which is what I
+think you and your colleagues are doing, or the way we do it. <strong>We
+don&#39;t do a true federation: we send an algorithm, and then everyone
+sends back the results in one shot.</strong></p>
+<p>But I do think some of it is the subtlety of the signal. In many of
+these disorders (and people may have different views on this) maybe they
+only shift MRI features by a small fraction of a standard deviation. The
+counterargument could be: a really sophisticated model hasn&#39;t looked at
+the data yet. <strong>Who knew that an LLM could tell you whether a
+piece of writing was by Hemingway or by Cicero?</strong> It seemed
+inconceivable. <strong>So it could be that there are features in the
+data that we haven&#39;t had good classifiers for, ones that would give
+really high accuracy, and we just haven&#39;t been creative enough to find
+them</strong>. <strong>And that again is a function of how open the data
+is and how many people get to work on it.</strong></p>
+<h2 id="q2-comparing-methods-across-different-latent-spaces-0302">Q2 –
+Comparing methods across different latent spaces [03:02]</h2>
+<p><strong>Dr Jim Duncan, Yale U.:</strong> I want to make sure I
+understand the argument with these martingale models. You need enough
+data to reach a threshold, and then it becomes a martingale or a
+submartingale. Is that argument one? Then you&#39;re looking at pairwise
+differences between methods to see which one is better, using the
+spectrum of the latent space and its eigenvalues. But different methods
+have different latent spaces with different eigen-decompositions, so I&#39;m
+not following how you compare one to the other, because each might be a
+completely different space.</p>
+<p><strong>Thompson:</strong> Yes, you&#39;re absolutely right. To unpack
+this a little: you&#39;re looking at the data in the latent space. LDA
+doesn&#39;t have a latent space; you just take the data and go with it. If
+you&#39;re using, say, a vision encoder, or for that matter a text encoder,
+you have training data points sitting in the latent space, and they have
+an effective rank. They&#39;re sitting in a very high-dimensional space, but
+honestly maybe there are only about ten, or possibly five, dimensions of
+real signal. If you then do an SVD (<em>admittedly the ambient space
+varies across methods</em>), you get eigenvectors.</p>
+<p>The first observation is: <em>if you only have 10 training data
+points sitting in a thousand dimensions, how many eigenvectors can you
+really estimate?</em> There are some classical results on that.</p>
+<p>As you get more and more data, the best mental model is to think in
+3D, of a nice ellipsoid. Your training points fill in this 3D ellipsoid
+and nail down its eigenvectors and eigenvalues. Your first eigenvector
+is going to be estimated pretty fast. The so-called spectral horizon, a
+concept from Wigner and random matrix theory in physics, is <strong>how
+many eigenvectors of the data distribution we can estimate within a
+certain angular error.</strong></p>
+<p>And you can count them. If you plot the amount of training data, say
+in three dimensions, you might get the first eigenvector with 10 points,
+the second with another 10, maybe the third with another 10, depending
+on the dataset. <strong>Each of those eigenvectors contributes to the
+discriminant energy: the class separation resolved along that
+eigenvector.</strong> But we&#39;d better not be using eigenvectors that we
+can&#39;t estimate yet, because they won&#39;t be very good.</p>
+<p>So the reason the discriminant energy rises with more N is that these
+eigenvectors stabilize. It&#39;s a harmonic sum: class differences along
+each resolved eigenvector get squared and summed, so the
+<strong>classifier&#39;s performance can be represented spectrally as a sum
+over the eigenvectors it resolves, weighted by the loading of the class
+difference on those eigenvectors.</strong></p>
+<p><strong>Dr Jim Duncan, Yale U.:</strong> So you&#39;re looking for
+crossover points where it no longer matters if you add more data?</p>
+<p><strong>Thompson:</strong> Yes. And to your point, the encoders have
+different dimensions: you can have LDA in 3 dimensions or a VLM in
+1,000. Each spectral mode added to the class-discriminant energy gives a
+kink, a jump up in classifier performance. It may not be entirely
+monotone, because your training data are stochastic and you can get all
+kinds of glitches, but the trend will be monotone. If your model is only
+three-dimensional it maxes out, and you probably plateau pretty quickly.
+But if you can resolve more eigenvectors, it keeps going, not
+necessarily to a maximum.</p>
+<p>So the intuition, which is a very interesting one, is that <strong>if
+you&#39;re working with high-dimensional data in a high-dimensional encoder,
+it&#39;s a good idea to look at the spectra of the data under the
+embedding</strong>. Under the assumption that you&#39;re still doing linear
+mathematics in the embedding, it&#39;s unreasonable to expect high
+classification accuracy from the encoder unless you&#39;ve pinned down those
+eigenvectors. But if you understand how the eigenvectors get pinned down
+sequentially, with what error, using classical results like this, you
+can sum up the class-conditional differences, and it ends up being a
+convergent series. The sum of the eigenvector projections becomes a
+convergent series.</p>
+<p>Some of these curves are martingales, as the stochastic-process
+people would say; for us they might just be mean curves. Some of them
+rise very gradually because the late eigenvectors aren&#39;t giving you very
+much. Whereas in something like a VLM, which has all these semantic
+directions that we understand a little, maybe not fully, the behavior
+might be different, because the latent axes are not all equal. LDA maxes
+out pretty quickly; a VLM may encode a lot of concepts. So I feel these
+ideas from classical spectral theory could give us a clue to why a model
+stabilizes very soon, and when it may be useless to add more points.</p>
+<p><strong>Dr Jim Duncan, Yale U.:</strong> So for the curves where
+there&#39;s no better performance with more data, how does that relate to
+the eigenvectors?</p>
+<p><strong>Thompson:</strong> Very briefly: <strong>the AUC at a given
+training N can be written as a sum over the eigenvalues of the
+covariance matrix, and it&#39;s an asymptotic sum. The slope of the Hurwitz
+zeta function [a sum over eigenvalues] tells you how much extra energy
+there is still to get. If that slope is shallow, you&#39;ll get much more
+performance later with more data.</strong> If the series is steep, then
+after two or three eigenvectors you&#39;ve probably got most of what&#39;s
+available. For that matter, the problem might be solvable with two
+modes. It might be telling us that, for some problems, we only need one
+or two projections.</p>
+<h2 id="q3-is-foundation-model-performance-limited-by-data-quantity-or-by-sitescanner-variability-1003">Q3
+– Is foundation-model performance limited by data quantity or by
+site/scanner variability? [10:03]</h2>
+<p><strong>Moderator:</strong> Thank you for your question. [Next
+question.]</p>
+<p><strong>Audience:</strong> We work on foundation models. You showed
+that large-capacity models can improve accuracy compared with small
+models if you train them on large datasets<strong>. For 3D MRI
+foundation models, can we tell whether performance is limited by the
+amount of data, or by variability such as different scanners and
+sites?</strong> Can your scaling law and ENIGMA help us distinguish the
+two?</p>
+<p><strong>Thompson:</strong> I think that&#39;s a great question. There&#39;s
+the amount of data you have, and there&#39;s the site effect as well. If you
+put the data into a latent space, from a VLM or a foundation model,
+there are a couple of considerations. When we&#39;ve looked at site effects
+or different scanners, it&#39;s no longer just these ellipsoids representing
+each class in latent space: they get moved. Many of you know
+site-correction methods like ComBat, where you estimate the
+site-conditional mean and variance and try to shift things back.</p>
+<p>There&#39;s a very interesting analogy from the heat equation.
+<strong>Take the data in the embedding space and add some thermal noise,
+and that thermal noise can have a spectrum. That&#39;s something like a site
+effect.</strong> Take the class-conditional distribution: if the thermal
+noise is really strong (say the scanner is a bad one and adds a whole
+lot of noise and uncertainty) the nice compact class distribution you&#39;d
+normally have just diffuses. It&#39;s as if you&#39;ve heated it up into a huge
+Brownian process that no longer has any structure.</p>
+<p>So an interesting insight when you use these latent embeddings on
+data from many sites is that a disease might sit in a cloud with nice
+behavior that you can use to discriminate it from other clouds, but
+<strong>sites tend both to displace and to heat the data.</strong> Much
+like latent diffusion (a different concept entirely) you can begin to
+model how much of the data distribution is attributable to site, and
+whether distribution matching can get rid of it.</p>
+<p>I think you&#39;re right; it&#39;s an entirely open empirical question. If
+you have N diseases and M sites, the diseases sit in certain corners of
+latent space and the sites add noise. <strong>The probabilists call this
+subordination: when a second random process is added to a first, it&#39;s a
+convolution, but also a subordination.</strong> You can think of the
+site effect as adding site-conditional noise to the latents.</p>
+<p>This whole area is rich for exploration. You could wonder whether
+site noise was getting in the way of finding anything at all. As a
+thought experiment, <strong>in the limit where the site adds a huge
+amount of noise, all those nice densities diffuse into isotropic random
+noise and you can&#39;t see anything</strong>. So I really encourage
+everyone to think about looking at these site effects in latent space
+and trying to model and disentangle them, and there are many good papers
+on disentanglement on exactly this subject.</p>
+<p><strong>Moderator:</strong> Thank you. Any other questions? We have
+one more.</p>
+<h2 id="q4-boundary-cases-near-the-decision-boundary-1350">Q4 – Boundary
+cases near the decision boundary [13:50]</h2>
+<p><strong>Audience:</strong> When you&#39;ve derived all these binary
+classification problems in the latent space, have you observed that the
+main problem is the boundary cases, where the separation is on the edge
+and the behavior isn&#39;t controllable?</p>
+<p><strong>Thompson:</strong> Yes, <strong>I really like that notion of
+classifying the boundary cases</strong>. Implicitly, everything today
+treats these as clouds and puts a decision boundary where one cloud has
+a higher likelihood than the other. Our reviewers often say: how did
+your classifier do on the tough cases? For example, early mild cognitive
+impairment is very hard to discriminate from controls. Maybe the mean
+accuracy is fabulous, but on the cases where we&#39;d really use it, it&#39;s
+not so great.</p>
+<p>Gaël Varoquaux, who as you know is one of the authors of
+scikit-learn, advocates splitting your test error into easy and hard
+cases. Actually not just easy and hard: people of different ages,
+different genders. Before saying we&#39;ve solved a problem, <strong>he&#39;d
+like the hard cases, the easy ones and all of these subgroups to have
+good accuracy. There&#39;s a very nice talk by Gaël Varoquaux on this
+subject</strong>. He says a lot of people think a classifier works very
+well, and then it&#39;s deployed in different settings and fails.
+scikit-learn is very widely used. He says you should have a lot of test
+data and look at your hard cases, easy cases, young cases, old cases,
+bad scanners and good scanners. Maybe we can&#39;t all do this, but
+<strong>if we have enough data we could survey the error landscape
+rather than just report the mean value over the whole test
+set.</strong></p>
+<h2 id="q5-how-should-the-community-prioritize-which-problems-to-tackle-1550">Q5
+– How should the community prioritize which problems to tackle?
+[15:50]</h2>
+<p><strong>Spyros Bakas, Univ. of Indiana:</strong> A more practical
+question from my side. First, thank you for the talk and its depth, and
+thank you also for your service to our community in bringing all these
+different questions together. As you showed in your initial slides,
+there are so many questions, so many diseases, so many clusters of
+clinical problems we could tackle. We tend to let data drive problem
+definitions rather than invent problems, and as the challenges have also
+shown, research has been steered by where data exists. I won&#39;t ask when
+ENIGMA is going to be public, because that&#39;s a different, regulatory
+question. But if MICCAI members want to become ENIGMA members and tackle
+questions through ENIGMA, is there a ranking or ordering of problems,
+from all these people around the globe, that should be prioritized,
+based on value, based on data, or on whatever criteria? Can you comment
+on that?</p>
+<p><strong>Thompson:</strong> Yes, thanks. What a great question. It&#39;s
+ranking problems, like a ranking algorithm for problems. On your first
+point: if anyone wants to work on a particular disease, just join and
+we&#39;ll get you the data. It might not come to your site; you might run
+the algorithm at their site, as you know.</p>
+<p>Ranking problems is tricky because, as you&#39;ve seen, in reality they
+tend to be ranked by money, by how much grant funding there is. Clara
+Moreau, one of our colleagues, studies anorexia. She said: <em>do you
+know anorexia is very underfunded? There aren&#39;t many grants in that
+area, and if you could solve problems there, the added value to the
+world would be greater.</em></p>
+<p>So I think you&#39;re being very practical, as usual. <strong>If we solve
+any of these, how much “delta” does it make?</strong> <em>How much
+difference does it make to people&#39;s health, or to understanding the
+disorders?</em> In psychiatry in general (at MICCAI we tend to look at
+neurology, but some of you are in psychiatry) there are no good
+biomarkers. There are really no good biomarkers in the brain, the blood
+or elsewhere. If there were, you could test whether psychiatric
+treatments are shifting them back toward normal.</p>
+<p>Why is that? One reason is lack of open data, so let&#39;s fix that: we
+can get people access to this data. Number two, the <strong>effect size
+is smaller. In psychiatry no one believes there are things two standard
+deviations off the mean that are visible in the scan.</strong> But again
+that&#39;s a mathematical question, and this community is ideal for studying
+it. Third, maybe we need better models. To give one example, a lot of
+psychiatrists really like resting-state functional MRI, not structural
+imaging, and many of them hypothesize that certain dynamic fluctuations
+in the brain are typical of a patient but wouldn&#39;t be typical of a
+healthy person. That problem is really difficult: it&#39;s a 4D, very
+complicated, dynamic question. It&#39;s not beyond the capacity of people
+here (people here are studying it), but it won&#39;t yield an answer as
+quickly as Alzheimer&#39;s, where we can say: here&#39;s the amyloid PET, or
+here&#39;s the size of the hippocampus. The descriptor is probably a lot
+more mathematical and would take more effort and data to get at.</p>
+<p>So I&#39;m somewhat hopeful. Maybe some of these really difficult
+questions in psychiatry, with neuroimaging alone or with omics,
+depending on the type of data, will be cracked by very creative people
+trying more adventurous, more modern methods. It could make a huge
+difference. To give you an example: if you could diagnose autism based
+on a biomarker, that would be very useful. Progress toward that problem
+(and there are people here working on it) would make a different kind of
+difference than being able to diagnose Alzheimer&#39;s better. If you
+diagnose Alzheimer&#39;s slightly better, how good is that? It&#39;s probably
+only slightly helpful.</p>
+<p>So let&#39;s think about this together. And again, Spyros, as you said,
+if people want to work with this data: to be fair, the models we were
+showing are not the most advanced ones. They&#39;re simple classical models,
+and many of you are coming up with the most creative cutting-edge models
+for these questions. So do get in touch. Pick a problem that you find
+exciting, where you think a big comparative advantage could be gained,
+and we&#39;ll make sure we can get you the data you need. So yes, thanks,
+everyone.</p>
+<p><strong>Moderator:</strong> Thank you, Paul. [Applause; end of
+session.]</p>
+</body>
+</html>
